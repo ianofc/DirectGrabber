@@ -1,316 +1,218 @@
-<div align="center">
+# DirectGrabber
 
-# 📸🎬 DirectGrabber
+> *Integrante do ecossistema **MultiVerso IO · IO Santos Group** — documentação técnica mantida pelo **Agente CLIO** (`Pantheon IO · penta-spec-cli`).*
+
+<div align="center">
 
 **Solução Full-Stack Moderna para Extração, Backup e Download Automatizado de Mídias do Instagram Direct.**
 
-[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![Playwright](https://img.shields.io/badge/Playwright-1.42+-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)](https://playwright.dev)
-[![React](https://img.shields.io/badge/React-18.2+-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.2+-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-3.4+-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
-[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com)
+![Version](https://img.shields.io/badge/version-1.0.0-4f46e5)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES2023-F7DF1E?logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-20+-339933?logo=node.js&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![Pydantic](https://img.shields.io/badge/Pydantic-v2-E92063?logo=pydantic&logoColor=white)
+![Pytest](https://img.shields.io/badge/Pytest-Tested-0A9EDC?logo=pytest&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
+![React](https://img.shields.io/badge/React-18+-61DAFB?logo=react&logoColor=black)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5+-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![CLIO](https://img.shields.io/badge/CLIO_Docs-Pantheon_IO-059669)
 
 </div>
 
 ---
 
-## 📖 Visão Geral
+## 📖 Sumário
 
-O **DirectGrabber** é uma plataforma desenvolvida para simplificar o backup de fotos e vídeos em alta resolução trocados em conversas privadas (**Direct Messages**) do Instagram.
-
-Combinando um motor de automação assíncrono em **FastAPI + Playwright** com uma interface reativa e moderna em **React + Tailwind CSS** (com tema dark inspirado no Instagram), a ferramenta automatiza a navegação, intercepta pacotes GraphQL/CDN em tempo real, executa auto-scroll inteligente com rate-limiting e efetua o download e organização de todas as mídias no seu disco local.
-
----
-
-## ✨ Principais Funcionalidades
-
-- 🔐 **Autenticação Flexível**:
-  - **Login Interativo**: Abre o navegador Chromium para login manual; os cookies e sessão são salvos com persistência local.
-  - **Importação Manual**: Suporte a importação direta de `sessionid`, headers `Cookie` brutos ou JSON `storage_state`.
-- ⚡ **Extração em Tempo Real**:
-  - Interceptação de tráfego de rede (GraphQL e CDNs do Instagram/Facebook: `cdninstagram.com`, `fbcdn.net`).
-  - Auto-scroll com ritmo adaptativo e delays humanizados para mitigar bloqueios de taxa (*rate limiting*).
-  - Deduplicação automática de URLs e arquivos via banco de dados.
-- 📥 **Download Paralelo e Assíncrono**:
-  - Download streaming de fotos e vídeos MP4 em resolução máxima utilizando `httpx` e `aiofiles`.
-  - Organização automática dos arquivos no disco por identificador de conversa (`storage/downloads/{thread_id}/`).
-- 🖥️ **Painel de Controle Completo (Dashboard Web)**:
-  - Criação e monitoramento do progresso das tarefas com barras percentuais e logs em tempo real.
-  - Galeria de mídias com filtros por tipo (Foto/Vídeo) e por conversa.
-  - Visualizador integrado com **Lightbox** (zoom de fotos e player de vídeo MP4).
-- 🗄️ **Persistência Robusta**:
-  - Banco de dados relacional assíncrono com **SQLAlchemy 2.0 (Async)** e **aiosqlite**.
-  - Padrão DAO (Data Access Object) para separação limpa de responsabilidades.
+- [Visão Geral](#-visão-geral)
+- [Arquitetura & Fluxo](#-arquitetura--fluxo)
+- [Stack & Tecnologias Reais](#-stack--tecnologias-reais)
+- [Estrutura de Pastas](#-estrutura-de-pastas)
+- [Endpoints HTTP Detectados](#-endpoints-http-detectados)
+- [Variáveis de Ambiente](#-variáveis-de-ambiente)
+- [Documentação Completa (`docs/`)](#-documentação-completa-docs)
+- [Como Executar Localmente](#-como-executar-localmente)
+- [Testes & Qualidade](#-testes--qualidade)
 
 ---
 
-## 🏗️ Arquitetura do Sistema
+## 🌟 Visão Geral
+
+Solução Full-Stack Moderna para Extração, Backup e Download Automatizado de Mídias do Instagram Direct.
+
+| Dimensão | Estado Mapeado no Repositório |
+| :--- | :--- |
+| **Stack Principal** | `Python + TypeScript` |
+| **Versão** | `1.0.0` |
+| **Base de Código** | `53` arquivo(s)-fonte · `2` arquivo(s) de teste |
+| **Containerização** | Docker Compose + Dockerfiles disponíveis |
+| **Endpoints / Scripts** | `11` rota(s) HTTP · `0` script(s) · `0` comando(s) CLI |
+
+---
+
+## 🏗️ Arquitetura & Fluxo
 
 ```mermaid
-flowchart TD
-    subgraph Frontend["Frontend (React 18 + Vite + Tailwind)"]
-        UI[Painel / Dashboard]
-        Gallery[Galeria & Lightbox]
-        AuthUI[Gerenciador de Sessão]
+flowchart TB
+    USER["Usuário / Cliente / API"]
+    subgraph CORE["DirectGrabber (Python + TypeScript)"]
+        backend["backend (28 arq.)"]
+        frontend["frontend (30 arq.)"]
     end
-
-    subgraph Backend["Backend (FastAPI)"]
-        API[API Router /api/v1]
-        TaskManager[Thread Task Runner]
-        PlaywrightEngine[Motor Playwright + Interceptor]
-        Downloader[Media Downloader - httpx/aiofiles]
-        DAO[Camada DAO - Tasks / Media]
-        DB[(SQLite - SQLAlchemy Async)]
+    USER --> backend
+    backend --> frontend
+    subgraph INFRA["Dados, Mensageria & IA"]
+        PG["PostgreSQL / pgvector"]
     end
-
-    subgraph Storage["Armazenamento Local"]
-        Sessions[assets/sessions/session.json]
-        Downloads[storage/downloads/thread_id/*]
-    end
-
-    subgraph External["Instagram"]
-        IGWeb[Instagram Web DM]
-        CDN[CDN Instagram / FB]
-    end
-
-    UI -->|REST API| API
-    Gallery -->|Streaming Mídias| API
-    AuthUI -->|Auth & Cookies| API
-
-    API --> DAO
-    API --> TaskManager
-    TaskManager --> PlaywrightEngine
-
-    PlaywrightEngine -->|Navegação & Sessão| Sessions
-    PlaywrightEngine -->|Emulação & Auto-scroll| IGWeb
-    IGWeb -->|Tráfego GraphQL/CDN Interceptado| PlaywrightEngine
-    PlaywrightEngine --> Downloader
-    Downloader -->|Download Direto MP4/JPG| CDN
-    Downloader -->|Salva Arquivos| Downloads
-    Downloader --> DAO
-    DAO --> DB
+    frontend -.-> PG
 ```
 
 ---
 
-## 📂 Estrutura do Repositório
+## 🛠️ Stack & Tecnologias Reais
+
+| Categoria / Tecnologia | Status no Repositório |
+| :--- | :--- |
+| **CSS3** | Detectado nos manifestos e código-fonte real |
+| **Docker** | Detectado nos manifestos e código-fonte real |
+| **FastAPI** | Detectado nos manifestos e código-fonte real |
+| **HTML5** | Detectado nos manifestos e código-fonte real |
+| **JavaScript** | Detectado nos manifestos e código-fonte real |
+| **Node.js** | Detectado nos manifestos e código-fonte real |
+| **PostgreSQL** | Detectado nos manifestos e código-fonte real |
+| **Pydantic** | Detectado nos manifestos e código-fonte real |
+| **Pytest** | Detectado nos manifestos e código-fonte real |
+| **Python** | Detectado nos manifestos e código-fonte real |
+| **React** | Detectado nos manifestos e código-fonte real |
+| **Tailwind CSS** | Detectado nos manifestos e código-fonte real |
+| **TypeScript** | Detectado nos manifestos e código-fonte real |
+| **Vite** | Detectado nos manifestos e código-fonte real |
+
+---
+
+## 📁 Estrutura de Pastas
+
+| Módulo | Caminho | Arquivos | Docker | Papel Identificado |
+| :--- | :--- | :---: | :---: | :--- |
+| **backend** | `backend/` | 28 | Sim | Módulo `backend` |
+| **frontend** | `frontend/` | 30 | Não | Módulo `frontend` |
 
 ```text
 DirectGrabber/
 ├── backend/
 │   ├── app/
-│   │   ├── api/
-│   │   │   └── v1/
-│   │   │       ├── endpoints/
-│   │   │       │   ├── auth.py          # Endpoints de login, status e importação de cookies
-│   │   │       │   ├── media.py         # Listagem, filtros e streaming de arquivos de mídia
-│   │   │       │   └── tasks.py         # Inicialização e acompanhamento de tarefas de scraping
-│   │   │       └── router.py            # Roteador central da API v1
-│   │   ├── core/
-│   │   │   └── config.py                # Configurações com Pydantic Settings e CORS
-│   │   ├── dao/                         # Padrão Data Access Object
-│   │   │   ├── base.py
-│   │   │   ├── media_dao.py
-│   │   │   └── task_dao.py
-│   │   ├── db/
-│   │   │   ├── database.py              # Engine async do SQLAlchemy
-│   │   │   └── models.py                # Modelos Task e MediaItem
-│   │   ├── schemas/                     # Schemas Pydantic para validação de entrada/saída
-│   │   │   ├── auth.py
-│   │   │   ├── media.py
-│   │   │   └── task.py
-│   │   ├── services/
-│   │   │   ├── media_downloader.py      # Download assíncrono via streaming
-│   │   │   ├── playwright_engine.py     # Motor headless, interceptor e scrolls
-│   │   │   └── session_manager.py       # Gerenciamento de cookies e storage state
-│   │   └── main.py                      # Instância FastAPI, middlewares e arquivos estáticos
 │   ├── assets/
-│   │   └── sessions/                    # Arquivos de sessão (.gitignore)
 │   ├── storage/
-│   │   └── downloads/                   # Mídias baixadas organizadas por thread (.gitignore)
-│   ├── tests/                           # Testes automatizados com pytest
-│   │   ├── __init__.py
-│   │   └── test_dao.py
-│   ├── Dockerfile                       # Build da imagem Docker do backend com Playwright
-│   └── requirements.txt                 # Dependências Python
-│
+│   ├── tests/
+│   ├── .env.example
+│   ├── Dockerfile
+│   └── requirements.txt
 ├── frontend/
 │   ├── src/
-│   │   ├── components/
-│   │   │   ├── common/                  # Button, Input, Modal, Badge, Spinner
-│   │   │   ├── layout/                  # Container, Navbar
-│   │   │   ├── MediaGallery/            # MediaGallery, MediaCard, Lightbox
-│   │   │   └── TaskMonitor/             # TaskMonitor e barra de progresso
-│   │   ├── hooks/                       # useTask, useMedia
-│   │   ├── pages/
-│   │   │   ├── Dashboard.tsx            # Extração e monitoramento
-│   │   │   ├── Gallery.tsx              # Galeria e filtros de mídias
-│   │   │   └── SessionAuth.tsx          # Gerenciamento e importação de sessão
-│   │   ├── services/
-│   │   │   └── api.ts                   # Cliente Axios configurado
-│   │   ├── types/                       # Tipagens TypeScript
-│   │   ├── App.tsx                      # Componente raiz com navegação por abas
-│   │   ├── index.css                    # Configurações do Tailwind CSS
-│   │   └── main.tsx
+│   ├── index.html
+│   ├── package-lock.json
 │   ├── package.json
+│   ├── postcss.config.js
 │   ├── tailwind.config.js
 │   ├── tsconfig.json
+│   ├── tsconfig.node.json
 │   └── vite.config.ts
-│
-├── docker-compose.yml                   # Orquestração completa dos serviços
-├── .env.example                         # Exemplo de variáveis de ambiente
-├── .gitignore                           # Proteção de sessões, mídias e caches
-└── README.md
+├── .env.example
+├── .gitignore
+├── create_project.py
+├── docker-compose.yml
+├── README.md
+└── start-local.sh
 ```
 
 ---
 
-## 🚀 Instalação e Execução
+## 🔌 Endpoints HTTP Detectados
 
-### Opção 1: Execução Local
+| Método | Rota | Arquivo |
+| :---: | :--- | :--- |
+| `GET` | `/session/status` | `create_project.py` |
+| `POST` | `/session/save` | `create_project.py` |
+| `DELETE` | `/session` | `create_project.py` |
+| `POST` | `/start` | `create_project.py` |
+| `GET` | `/{task_id}/status` | `create_project.py` |
+| `GET` | `/` | `create_project.py` |
+| `GET` | `/thread/{thread_id}` | `create_project.py` |
+| `GET` | `/{media_id}` | `create_project.py` |
+| `GET` | `/{media_id}/file` | `create_project.py` |
+| `POST` | `/session/start` | `backend/app/api/v1/endpoints/auth.py` |
+| `POST` | `/import-cookies` | `backend/app/api/v1/endpoints/auth.py` |
 
-Após instalar as dependências do backend e do frontend, você pode iniciar os
-dois serviços com um único comando na raiz do repositório:
+---
 
-```bash
-./start-local.sh
+## 🔐 Variáveis de Ambiente
+
+Configure estas variáveis em um arquivo `.env` local (nunca versione segredos no Git):
+
+```env
+API_V1_STR=
+CORS_ORIGINS=
+DATABASE_URL=
+DOWNLOADS_DIR=
+PROJECT_NAME=
+SESSIONS_DIR=
+VERSION=
 ```
 
-Mantenha esse terminal aberto enquanto estiver usando a aplicação. O script
-expõe a API em `http://localhost:8000` e o painel em
-`http://localhost:5173`, ambos vinculados a `0.0.0.0` para acesso pelo
-navegador local ou por encaminhamento de portas do ambiente de desenvolvimento.
+---
 
-Se o navegador informar `ERR_CONNECTION_REFUSED`, confirme que o comando acima
-ainda está em execução e abra a URL exibida pelo Vite no terminal.
+## 📚 Documentação Completa (`docs/`)
 
-#### 1. Pré-requisitos
-- **Python 3.11+**
-- **Node.js 18+** e **npm**
-- **Git**
+| Guia | Descrição |
+| :--- | :--- |
+| [**docs/ARCHITECTURE.md**](docs/ARCHITECTURE.md) | Topologia do sistema, diagrama Mermaid, responsabilidades dos módulos e superfícies de integração. |
+| [**docs/CONTRIBUTING.md**](docs/CONTRIBUTING.md) | Fluxo de contribuição, padrões de commit e checklist de validação Zero-Trust. |
 
-#### 2. Configurar e Iniciar o Backend
+---
+
+## 💻 Como Executar Localmente
+
+### Python
 
 ```bash
-# 1. Acesse o diretório do backend
-cd backend
+# 1. Crie e ative o ambiente virtual
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1 | Linux/macOS: source .venv/bin/activate
 
-# 2. Crie e ative o ambiente virtual
-# No Windows:
-python -m venv venv
-.\venv\Scripts\activate
-
-# No Linux/macOS:
-python3 -m venv venv
-source venv/bin/activate
-
-# 3. Instale as dependências
-pip install -r requirements.txt
-
-# 4. Instale o navegador Chromium do Playwright
-playwright install chromium
-
-# 5. Inicie a API com Uvicorn
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+# 2. Instale as dependências
+pip install -r requirements.txt  # ou pip install -e .
 ```
 
-- API disponível em: `http://localhost:8000`
-- Documentação interativa Swagger: `http://localhost:8000/api/v1/docs`
-
-#### 3. Configurar e Iniciar o Frontend
+### Node.js / Frontend
 
 ```bash
-# 1. Em outro terminal, acesse a pasta do frontend
-cd frontend
-
-# 2. Instale as dependências do Node
 npm install
-
-# 3. Inicie o servidor Vite
 npm run dev
 ```
 
-- Painel Web disponível em: `http://localhost:5173`
-
----
-
-### Opção 2: Execução com Docker Compose
-
-Para subir toda a aplicação (backend + frontend) conteinerizada:
+### Com Docker Compose
 
 ```bash
-docker-compose up --build
-```
-
-- Acesse o Frontend em: `http://localhost:5173`
-- Acesse a API do Backend em: `http://localhost:8000`
-
----
-
-## 💡 Guia de Uso
-
-1. **Autenticação**:
-   - Abra o painel no navegador (`http://localhost:5173`).
-   - Vá para a aba **Sessão / Login**.
-   - Clique em **Abrir Navegador e Fazer Login**.
-   - Uma janela do Chromium será aberta. Efetue seu login no Instagram. Ao concluir, a sessão será detectada e armazenada automaticamente em `session.json`.
-   - *(Opcional)* Se preferir, cole seu `sessionid` ou cookies brutos no formulário de importação manual.
-2. **Iniciar Extração**:
-   - Acesse a aba **Extrator**.
-   - Cole a URL da conversa direta do Instagram (ex: `https://www.instagram.com/direct/t/1234567890/`).
-   - Ajuste o limite de rolagens (scrolls) se desejar.
-   - Clique em **Extrair Mídias**.
-3. **Monitoramento**:
-   - Acompanhe o progresso em tempo real pelo monitor de tarefas.
-4. **Visualização e Download**:
-   - Clique em **Ver na Galeria** ou acerte a aba **Galeria**.
-   - Filtre por fotos, vídeos ou por identificador de conversa.
-   - Clique em qualquer item para expandir no **Lightbox** em alta definição.
-
----
-
-## 🔌 Referência da API (Endpoints Principais)
-
-| Método | Endpoint | Descrição |
-|---|---|---|
-| `GET` | `/api/v1/auth/session/status` | Verifica o status da sessão salva |
-| `POST` | `/api/v1/auth/session/start` | Inicia o fluxo de login interativo via Playwright |
-| `POST` | `/api/v1/auth/import-cookies` | Importa cookies ou storage state manualmente |
-| `DELETE` | `/api/v1/auth/session` | Remove a sessão atual |
-| `POST` | `/api/v1/tasks/start` | Cria e inicia uma tarefa de extração de mídia |
-| `GET` | `/api/v1/tasks/{task_id}/status` | Obtém o progresso e status de uma tarefa |
-| `GET` | `/api/v1/tasks/` | Lista o histórico de tarefas recentes |
-| `GET` | `/api/v1/media/` | Lista todas as mídias salvas com filtros e paginação |
-| `GET` | `/api/v1/media/thread/{thread_id}` | Lista as mídias de uma conversa específica |
-| `GET` | `/api/v1/media/{media_id}/file` | Streaming e download direto do arquivo de mídia |
-
----
-
-## 🧪 Testes Automatizados
-
-Para executar a suíte de testes com o `pytest`:
-
-```bash
-cd backend
-pytest tests/ -v
+cp .env.example .env
+docker compose up --build
 ```
 
 ---
 
-## 🔒 Segurança e Privacidade
+## ✅ Testes & Qualidade
 
-- **Dados de Sessão**: Credenciais de login e arquivos de sessão (`session.json`, `browser_profile/`) contêm tokens sensíveis e estão configurados no `.gitignore` para nunca serem versionados no Git.
-- **Armazenamento Local**: Todas as mídias baixadas são mantidas estritamente no disco local (`storage/downloads/`).
-- **Rate Limiting e Resiliência**: O motor de scraping utiliza intervalos variáveis entre scrolls para simular a navegação humana e evitar suspensões temporárias de taxa da plataforma.
+```bash
+python -m pytest -v
+penta-spec doctor -p .
+```
 
 ---
-
-## 📄 Licença
-
-Distribuído sob a licença **MIT**. Consulte o arquivo de licença para mais informações.
 
 <div align="center">
-  <sub>Desenvolvido para backup e organização pessoal de mídias.</sub>
+Desenvolvido por <b>IO Santos Group / MultiVerso IO</b> · Documentado pelo <b>Agente CLIO (Pantheon IO)</b> em 2026-12-13 23:18 UTC
 </div>
